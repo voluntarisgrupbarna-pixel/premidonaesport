@@ -1,0 +1,16 @@
+# CB Grup Barna · Netlify configuration
+
+[build]
+  publish = "."
+
+# Cache pesat per als assets estàtics (immutables un any)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML sempre fresc
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
